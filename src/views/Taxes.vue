@@ -155,10 +155,14 @@ onMounted(async () => {
         </div>
       </div>
       <Card class="h-full p-6 flex flex-col gap-2">
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Nome: <span class="text-white">{{ selected?.Name || "" }}</span>
         </p>
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Data: <span class="text-white">{{ formatDate(selected?.Date) }}</span>
         </p>
         <div
@@ -174,7 +178,9 @@ onMounted(async () => {
           Valor:
           <span class="text-white"
             >{{ theme.currency
-            }}{{ new Intl.NumberFormat("pt-BR").format(selected?.Value || 0) }}</span
+            }}{{
+              new Intl.NumberFormat("pt-BR").format(selected?.Value || 0)
+            }}</span
           >
         </p>
         <button
@@ -220,7 +226,9 @@ onMounted(async () => {
         Deseja realmente pagar este imposto no valor de
         <span class="font-bold text-white"
           >{{ theme.currency
-          }}{{ new Intl.NumberFormat("pt-BR").format(selected?.Value || 0) }}</span
+          }}{{
+            new Intl.NumberFormat("pt-BR").format(selected?.Value || 0)
+          }}</span
         >?
       </p>
     </Dialog>

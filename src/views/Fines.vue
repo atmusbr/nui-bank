@@ -155,17 +155,23 @@ onMounted(async () => {
         </div>
       </div>
       <Card class="h-full p-6 flex flex-col gap-2">
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Oficial responsável:
           <span class="text-white"
             >#{{ selected?.Officer?.Passport || "" }} -
             {{ selected?.Officer?.Name || "" }}</span
           >
         </p>
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Data: <span class="text-white">{{ formatDate(selected?.Date) }}</span>
         </p>
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Infrações:
           <span class="text-white">{{ selected?.Infractions || "-" }}</span>
         </p>
@@ -185,7 +191,9 @@ onMounted(async () => {
           Valor:
           <span class="text-white"
             >{{ theme.currency
-            }}{{ new Intl.NumberFormat("pt-BR").format(selected?.Value || 0) }}</span
+            }}{{
+              new Intl.NumberFormat("pt-BR").format(selected?.Value || 0)
+            }}</span
           >
         </p>
         <button
@@ -231,7 +239,9 @@ onMounted(async () => {
         Deseja realmente pagar esta multa no valor de
         <span class="font-bold text-white"
           >{{ theme.currency
-          }}{{ new Intl.NumberFormat("pt-BR").format(selected?.Value || 0) }}</span
+          }}{{
+            new Intl.NumberFormat("pt-BR").format(selected?.Value || 0)
+          }}</span
         >?
       </p>
     </Dialog>

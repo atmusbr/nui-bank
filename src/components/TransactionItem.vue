@@ -187,17 +187,23 @@ const info = computed(() => {
       :loading="false"
     >
       <Card class="max-h-96 overflow-hidden p-6 flex flex-col gap-2">
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Oficial responsável:
           <span class="text-white"
             >#{{ fineData?.Officer?.Passport || "" }} -
             {{ fineData?.Officer?.Name || "" }}</span
           >
         </p>
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Data: <span class="text-white">{{ formatDate(fineData?.Date) }}</span>
         </p>
-        <p class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2">
+        <p
+          class="text-white/50 text-sm border-b border-dashed border-white/20 pb-2"
+        >
           Infrações:
           <span class="text-white">{{ fineData?.Infractions || "-" }}</span>
         </p>

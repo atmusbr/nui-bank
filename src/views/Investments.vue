@@ -513,8 +513,7 @@ onUnmounted(() => {
               <span class="text-white/50">
                 {{ theme.currency }}{{ fmt(inv.Value) }}
                 <span class="text-white/30">→</span>
-                <span
-                  :class="theme.grayscale ? 'text-white/70' : 'text-main'"
+                <span :class="theme.grayscale ? 'text-white/70' : 'text-main'"
                   >{{ theme.currency }}{{ fmt(grossReturn(inv)) }}</span
                 >
               </span>

@@ -199,7 +199,9 @@ onMounted(async () => {
     <div v-else class="flex-1 overflow-hidden grid grid-cols-2 gap-6">
       <Card class="flex flex-col p-6 space-y-4">
         <p class="font-bold text-lg">Faturas Recebidas</p>
-        <div class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide space-y-2">
+        <div
+          class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide space-y-2"
+        >
           <Empty v-if="received.length <= 0" text="Nenhuma fatura recebida." />
           <div
             v-for="invoice in received"
@@ -222,7 +224,9 @@ onMounted(async () => {
               <div class="flex items-center gap-2">
                 <p>
                   {{ theme.currency
-                  }}{{ new Intl.NumberFormat("pt-BR").format(invoice.Value || 0) }}
+                  }}{{
+                    new Intl.NumberFormat("pt-BR").format(invoice.Value || 0)
+                  }}
                 </p>
                 <button
                   :class="[
@@ -242,7 +246,9 @@ onMounted(async () => {
       </Card>
       <Card class="flex flex-col p-6 space-y-4">
         <p class="font-bold text-lg">Faturas Enviadas</p>
-        <div class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide space-y-2">
+        <div
+          class="flex-1 overflow-hidden overflow-y-auto scrollbar-hide space-y-2"
+        >
           <Empty v-if="sent.length <= 0" text="Nenhuma fatura enviada." />
           <template v-else>
             <div
@@ -261,12 +267,16 @@ onMounted(async () => {
                   <p class="bg-white/20 py-0.5 px-1 rounded opacity-50 text-xs">
                     #{{ invoice.Holder.Passport }} - {{ invoice.Holder.Name }}
                   </p>
-                  <p class="opacity-50 text-xs">{{ formatDate(invoice.Date) }}</p>
+                  <p class="opacity-50 text-xs">{{
+                    formatDate(invoice.Date)
+                  }}</p>
                 </div>
                 <div class="flex items-center gap-2">
                   <p>
                     {{ theme.currency
-                    }}{{ new Intl.NumberFormat("pt-BR").format(invoice.Value || 0) }}
+                    }}{{
+                      new Intl.NumberFormat("pt-BR").format(invoice.Value || 0)
+                    }}
                   </p>
                   <button
                     class="rounded-md text-sm transition-colors py-1.5 px-4 flex items-center gap-2 bg-red-500 hover:bg-red-600"
@@ -301,7 +311,9 @@ onMounted(async () => {
         no valor de
         <span class="font-bold text-white"
           >{{ theme.currency
-          }}{{ new Intl.NumberFormat("pt-BR").format(selected?.Value || 0) }}</span
+          }}{{
+            new Intl.NumberFormat("pt-BR").format(selected?.Value || 0)
+          }}</span
         >?
       </p>
     </Dialog>
@@ -325,7 +337,9 @@ onMounted(async () => {
         no valor de
         <span class="font-bold text-white"
           >{{ theme.currency
-          }}{{ new Intl.NumberFormat("pt-BR").format(selected?.Value || 0) }}</span
+          }}{{
+            new Intl.NumberFormat("pt-BR").format(selected?.Value || 0)
+          }}</span
         >?
       </p>
     </Dialog>

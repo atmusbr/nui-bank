@@ -24,7 +24,10 @@ const confirm = () => {
     <div class="flex items-center gap-4">
       <component
         :is="icon"
-        :class="['size-8 min-w-8', theme.grayscale ? 'text-white' : 'text-main']"
+        :class="[
+          'size-8 min-w-8',
+          theme.grayscale ? 'text-white' : 'text-main',
+        ]"
       />
       <div class="text-left">
         <p class="text-lg font-bold">{{ title }}</p>
