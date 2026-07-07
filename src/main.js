@@ -5,5 +5,13 @@ import router from "@router";
 import "./style.css";
 import "swiper/css";
 import "swiper/css/free-mode";
+import isBrowser from "@utils/isBrowser";
 
-createApp(App).use(createPinia()).use(router).mount("#app");
+async function bootstrap() {
+  if (import.meta.env.DEV && isBrowser()) {
+    await import("./mock/browser");
+  }
+  createApp(App).use(createPinia()).use(router).mount("#app");
+}
+
+bootstrap();
