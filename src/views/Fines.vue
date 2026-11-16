@@ -3,7 +3,6 @@ import { ref, computed, onMounted } from "vue";
 import fetchNui from "@utils/fetchNui";
 import formatDate from "@utils/formatDate";
 import { theme } from "@stores/theme";
-import { notify } from "@stores/notifications";
 import PageTitle from "@components/PageTitle.vue";
 import Card from "@components/Card.vue";
 import Loading from "@components/Loading.vue";
@@ -35,18 +34,7 @@ const payAll = () => {
   payAllLoading.value = true;
   fetchNui("PayAllFines")
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao pagar as multas.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao pagar as multas.",
-        });
+      if (!response) return;
       fines.value = [];
       selectedId.value = null;
     })
@@ -63,18 +51,7 @@ const pay = () => {
   payLoading.value = true;
   fetchNui("PayFine", { Id: selectedId.value })
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao pagar a multa.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao pagar a multa.",
-        });
+      if (!response) return;
       fines.value = fines.value.filter((f) => f.Id !== selectedId.value);
       selectedId.value = fines.value[0]?.Id || null;
     })

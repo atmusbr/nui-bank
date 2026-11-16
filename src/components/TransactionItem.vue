@@ -3,7 +3,6 @@ import { ref, computed } from "vue";
 import fetchNui from "@utils/fetchNui";
 import formatDate from "@utils/formatDate";
 import { theme } from "@stores/theme";
-import { notify } from "@stores/notifications";
 import vTooltip from "@directives/tooltip";
 import Card from "@components/Card.vue";
 import Dialog from "@components/Dialog.vue";
@@ -28,18 +27,7 @@ const fineData = ref(null);
 const toggleFine = (show, id) => {
   if (show && id) {
     fetchNui("GetFine", { Id: parseInt(id) }).then((data) => {
-      if (!data)
-        return notify({
-          type: "error",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao carregar a multa.",
-        });
-      if (typeof data === "object" && "Error" in data)
-        return notify({
-          type: "error",
-          title: "Erro",
-          text: data.Error || "Ocorreu um erro ao carregar a multa.",
-        });
+      if (!data) return;
       fineData.value = data;
     });
   }

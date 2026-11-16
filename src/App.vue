@@ -4,6 +4,7 @@ import { useRouter } from "vue-router";
 import registerTheme from "@utils/registerTheme";
 import fetchNui from "@utils/fetchNui";
 import { useSettingsStore } from "@stores/settings";
+import { notify } from "@stores/notifications";
 import { theme } from "@stores/theme";
 import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
@@ -39,6 +40,11 @@ useNuiEvent("Open", (payload) => {
 
 useNuiEvent("Close", () => {
   settings.display = false;
+});
+
+useNuiEvent("Notify", (payload) => {
+  const { Title, Message, Type } = payload ?? {};
+  if (Message) notify({ type: Type, title: Title, text: Message });
 });
 
 useKeyboard("Escape", () => {

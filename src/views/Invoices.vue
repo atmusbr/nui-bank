@@ -53,18 +53,7 @@ const pay = () => {
   payLoading.value = true;
   fetchNui("PayInvoice", { Id: selectedId.value })
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao pagar a fatura.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao pagar a fatura.",
-        });
+      if (!response) return;
       invoices.value = invoices.value.filter((i) => i.Id !== selectedId.value);
       selectedId.value = invoices.value[0]?.Id || null;
     })
@@ -82,18 +71,7 @@ const cancel = () => {
   cancelLoading.value = true;
   fetchNui("CancelInvoice", { Id: selectedId.value })
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao cancelar a fatura.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao cancelar a fatura.",
-        });
+      if (!response) return;
       invoices.value = invoices.value.filter((i) => i.Id !== selectedId.value);
       selectedId.value = invoices.value[0]?.Id || null;
     })
@@ -137,18 +115,7 @@ const create = () => {
       Value: valueParsed,
     })
       .then((response) => {
-        if (!response)
-          return notify({
-            type: "vermelho",
-            title: "Erro",
-            text: "Ocorreu um erro desconhecido ao criar a fatura.",
-          });
-        if (typeof response === "object" && "Error" in response)
-          return notify({
-            type: "vermelho",
-            title: "Erro",
-            text: response.Error || "Ocorreu um erro ao criar a fatura.",
-          });
+        if (!response) return;
         invoices.value.push({
           Id: response.Id,
           Date: Date.now() / 1000,

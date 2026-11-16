@@ -55,10 +55,14 @@ if (import.meta.env.DEV && isBrowser()) {
       Transactions: {},
       CardNumber: "0000 0000 0000 0001"
     }),
-    Deposit: () => ({
-      Balance: 1000000,
-      Transactions: {}
-    }),
+    Deposit: ({ Value } = {}) => {
+      if (!(Number(Value) > 0)) {
+        send("Notify", { Title: "Atenção", Message: "Valor inválido.", Type: "amarelo" });
+        return false;
+      }
+
+      return { Balance: 1000000 + Number(Value), Transactions: [] };
+    },
     Withdraw: () => ({
       Balance: 1000000,
       Transactions: {}

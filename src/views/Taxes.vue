@@ -3,7 +3,6 @@ import { ref, computed, onMounted } from "vue";
 import fetchNui from "@utils/fetchNui";
 import formatDate from "@utils/formatDate";
 import { theme } from "@stores/theme";
-import { notify } from "@stores/notifications";
 import PageTitle from "@components/PageTitle.vue";
 import Card from "@components/Card.vue";
 import Loading from "@components/Loading.vue";
@@ -35,18 +34,7 @@ const payAll = () => {
   payAllLoading.value = true;
   fetchNui("PayAllTaxes")
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao pagar os impostos.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao pagar os impostos.",
-        });
+      if (!response) return;
       taxes.value = [];
       selectedId.value = null;
     })
@@ -63,18 +51,7 @@ const pay = () => {
   payLoading.value = true;
   fetchNui("PayTax", { Id: selectedId.value })
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao pagar o imposto.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao pagar o imposto.",
-        });
+      if (!response) return;
       taxes.value = taxes.value.filter((t) => t.Id !== selectedId.value);
       selectedId.value = taxes.value[0]?.Id || null;
     })

@@ -115,18 +115,7 @@ const invest = () => {
   investLoading.value = true;
   fetchNui("CreateInvestment", { Value: value, PlanId: selectedPlanId.value })
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao criar o investimento.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao criar o investimento.",
-        });
+      if (!response) return;
       const { Balance, Investments } = response;
       balance.value = Balance;
       investments.value = Investments;
@@ -158,18 +147,7 @@ const collect = () => {
   collectLoading.value = true;
   fetchNui("CollectInvestment", { Id: collectId.value })
     .then((response) => {
-      if (!response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao coletar o investimento.",
-        });
-      if (typeof response === "object" && "Error" in response)
-        return notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao coletar o investimento.",
-        });
+      if (!response) return;
       const { Balance, Investments } = response;
       balance.value = Balance;
       investments.value = Investments;

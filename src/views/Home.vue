@@ -40,20 +40,6 @@ const deposit = () => {
   fetchNui("Deposit", { Value: value })
     .then((response) => {
       if (!response) {
-        notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao realizar o depósito.",
-        });
-        depositLoading.value = false;
-        return;
-      }
-      if (typeof response === "object" && "Error" in response) {
-        notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao realizar o depósito.",
-        });
         depositLoading.value = false;
         return;
       }
@@ -77,20 +63,6 @@ const withdraw = () => {
   fetchNui("Withdraw", { Value: value })
     .then((response) => {
       if (!response) {
-        notify({
-          type: "vermelho",
-          title: "Erro",
-          text: "Ocorreu um erro desconhecido ao realizar o saque.",
-        });
-        withdrawLoading.value = false;
-        return;
-      }
-      if (typeof response === "object" && "Error" in response) {
-        notify({
-          type: "vermelho",
-          title: "Erro",
-          text: response.Error || "Ocorreu um erro ao realizar o saque.",
-        });
         withdrawLoading.value = false;
         return;
       }
@@ -126,21 +98,6 @@ const transfer = () => {
     fetchNui("Transfer", { Value: value, Passport: passport })
       .then((response) => {
         if (!response) {
-          notify({
-            type: "vermelho",
-            title: "Erro",
-            text: "Ocorreu um erro desconhecido ao realizar a transferência.",
-          });
-          transferLoading.value = false;
-          return;
-        }
-        if (typeof response === "object" && "Error" in response) {
-          notify({
-            type: "vermelho",
-            title: "Erro",
-            text:
-              response.Error || "Ocorreu um erro ao realizar a transferência.",
-          });
           transferLoading.value = false;
           return;
         }
@@ -163,6 +120,7 @@ onMounted(() => {
   loading.value = true;
   fetchNui("Home")
     .then((response) => {
+      if (!response) return;
       const { Balance, CardNumber, Transactions } = response;
       balance.value = Balance;
       const parts = CardNumber.split(" ");
